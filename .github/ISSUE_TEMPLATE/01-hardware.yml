@@ -1,0 +1,75 @@
+name: "Tell me what you are running"
+description: "Your phones and your setup. Even if everything works and you have nothing to report."
+title: "[setup] "
+labels: ["hardware-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the most useful thing you can send me.
+
+        I built this against one phone in one house. Everything I know about
+        how it behaves on other hardware, I know from people filling this in.
+        You do not need a problem to open this.
+
+  - type: input
+    id: phones
+    attributes:
+      label: Which phones do you have, and how many?
+      description: "Model numbers off the back of the phone. Anything you have, not only the ones you tried this with."
+      placeholder: "2x CP-8865, 1x CP-7975G in a drawer"
+    validations:
+      required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware on them
+      description: "Settings > Status > Firmware versions on the phone. Say 'no idea' if you would rather not go and look."
+      placeholder: "sip8845_65.14-2-1-0001-125"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run Home Assistant?
+      options:
+        - Home Assistant OS
+        - Supervised
+        - Container / Docker
+        - Core in a venv
+        - Something else (say below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: asterisk
+    attributes:
+      label: Asterisk situation
+      options:
+        - No Asterisk, screens only
+        - Asterisk running, stock (no usecallmanager patch)
+        - Asterisk running, patched with usecallmanager
+        - FreePBX
+        - The SIP-HASS Asterisk add-on
+        - Something else (say below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_for
+    attributes:
+      label: What did you want the phones to do?
+      description: "The reason you went looking for something like this. This is the part I cannot guess."
+      placeholder: "Old 8865s from an office clear-out. Wanted the one in the hallway to show whether the garage is still open."
+    validations:
+      required: true
+
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked and what did not
+      description: "Screens, lamps, key presses, the install itself. Rough notes are fine."
+    validations:
+      required: false

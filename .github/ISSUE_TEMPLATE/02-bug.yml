@@ -1,0 +1,54 @@
+name: "Something is broken"
+description: "It installed but does not do what it should."
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include the phone model even when the problem looks unrelated to the
+        phone. Most of the surprises in this project have turned out to be
+        phone-specific.
+
+  - type: input
+    id: version
+    attributes:
+      label: Add-on version
+      description: "Settings > Add-ons > Cisco Home Console Max, under the title."
+      placeholder: "0.3.2"
+    validations:
+      required: true
+
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model and firmware
+      placeholder: "CP-8865, sip8845_65.14-2-1-0001-125"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+      description: "What you did, what you expected, what you got instead."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Add-on log
+      description: "Settings > Add-ons > Cisco Home Console Max > Log. Set log_level to debug first if the log looks empty. Scrub anything private before pasting."
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: house_file
+    attributes:
+      label: The relevant part of your house file
+      description: "Only the section involved. Entity ids are fine to redact."
+      render: yaml
+    validations:
+      required: false

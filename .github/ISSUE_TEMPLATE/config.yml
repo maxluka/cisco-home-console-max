@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question, or just saying hello
+    url: https://github.com/maxluka/cisco-home-console-max/discussions
+    about: Anything that is not a bug or a request. Discussions is the better room for it.
+  - name: The configurator (GUI) repository
+    url: https://github.com/maxluka/cisco-home-console-max-config/issues
+    about: Problems with the pickers UI belong there, not here.
+  - name: SIP-HASS
+    url: https://tech7fox.github.io/sip-hass-docs/
+    about: Running Asterisk inside Home Assistant. Separate project, and the one to ask about the PBX side.

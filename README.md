@@ -3,10 +3,22 @@
 Turn Cisco desk phones into Home Assistant control panels — live house status on
 the screen, and on the BLF lamps next to it.
 
-> **Status: early release.** Running on the author's own Home Assistant. Not yet
-> tested against phones other than a CP-8865, and the BLF half needs a patched
-> Asterisk (see below). Bug reports from other setups are the reason this is
-> public.
+> **Status: early, and honest about it.**
+>
+> This runs in my house every day. It has also been installed exactly once, by
+> exactly one person, on one phone model. Everything below about *other*
+> hardware is reasoning from the protocol, not experience.
+>
+> I am waiting on a spare 8865 so I can finish the BLF half without taking my
+> own house phones down, then I move my own setup onto this public version and
+> shake it out across the two Home Assistant instances I run. Until then level
+> 3 is self-service.
+>
+> **If you install this, [tell me what you are running][setup-form] — even if
+> it just works and you have nothing to report.** One person's hardware is a
+> thin basis for a project, and that is the whole reason this is public.
+
+[setup-form]: https://github.com/maxluka/cisco-home-console-max/issues/new?template=01-hardware.yml
 
 ## What it does
 
@@ -43,12 +55,19 @@ already knows). Same shape as SIP-HASS's own add-on + integration pair.
 
 ## Supported phones
 
-First release targets the **Cisco 8800 series** (developed against a CP-8865).
-SIP-only by design — no SCCP.
+First release targets the **Cisco 8800 series**, developed against a CP-8865.
+SIP only, no SCCP.
 
-Other generations (7900 series and similar) also run SIP firmware and are
-expected to work with a different screen layout, but they are not in this
-release.
+| | |
+| --- | --- |
+| **CP-8865** | Works. This is the one I own and the one everything was built against. |
+| Rest of the 8800 series | Should work. Same XML surface, same screen geometry family. Untested by me. |
+| 7900 series (7975, 7965, …) | Runs SIP firmware and speaks the same XML services, but the screen is smaller and monochrome, so the rendered dashboard needs a different layout. Not in this release. |
+| SCCP-only phones | No. This project speaks SIP. |
+
+If you have any of the above, [say so][setup-form]. Which models people
+actually own is the thing that decides what I do next, and right now I am
+guessing.
 
 ---
 
@@ -105,6 +124,9 @@ It answers the phone's presence subscription in a dialect the phone accepts
 with a 200 OK and then ignores, so the lamp never changes. This needs the
 community [usecallmanager patch](https://usecallmanager.nz/).
 
+Full write-up, including how to tell whether the Asterisk you have actually
+carries the patch: **[docs/blf-lamps.md](docs/blf-lamps.md)**.
+
 - **Already running a patched Asterisk?** Fill in the AMI settings and the
   lamps work now.
 - **Not?** A pre-patched Asterisk add-on is planned as a separate installable
@@ -120,12 +142,41 @@ Opposite direction, same setup.
 
 ---
 
+## Where this is going
+
+Rough, and in this order:
+
+1. **Finish the BLF level.** The usecallmanager patch builds and loads against
+   Asterisk 22.10.1, a peer with `cisco_usecallmanager=yes` comes back with
+   `Cisco Support: Yes`, and that is as far as software alone can be tested.
+   What is left is a real phone registering against it and a lamp actually
+   changing colour. Waiting on a spare handset so my house keeps its phones.
+2. **Ship the patched Asterisk as an installable**, so level 3 stops being
+   "compile it yourself".
+3. **A second phone generation**, if it turns out people have them. See above:
+   I do not know yet, and the [setup form][setup-form] is how I find out.
+
+No roadmap beyond that, deliberately. What people actually have will be more
+useful than what I can imagine.
+
 ## Tell me what you are running
 
-If you install this, I would genuinely like to know what hardware you have —
-phone models, how many, what your Asterisk setup looks like, and what broke.
-Open an issue or start a discussion. That feedback is the point of publishing
-this.
+I would like to know what you have, and it is worth saying that I mean this
+literally rather than as the usual open-source politeness:
+
+- **[What you are running][setup-form]** — phones, firmware, HA install,
+  Asterisk situation, and what you wanted the phones to do. Two minutes, and
+  it is useful even when nothing is wrong.
+- **[Something is broken](https://github.com/maxluka/cisco-home-console-max/issues/new?template=02-bug.yml)**
+  — please include the phone model even if it looks unrelated. Most surprises
+  here have turned out to be phone-specific.
+- **[An idea, or a phone I do not support](https://github.com/maxluka/cisco-home-console-max/issues/new?template=03-idea.yml)**
+- **[Discussions](https://github.com/maxluka/cisco-home-console-max/discussions)**
+  for anything that is not one of those. Questions welcome, including basic
+  ones about Cisco XML services and the phones themselves.
+
+I answer issues. I cannot promise to fix every phone model, because I can only
+test what is on my desk, but I will tell you plainly which it is.
 
 ## License
 

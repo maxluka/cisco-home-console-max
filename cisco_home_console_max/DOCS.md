@@ -226,6 +226,11 @@ pre-patched Asterisk add-on is planned as a separate installable — the patch
 has been verified to build and load against Asterisk 22.10.1, packaging it is
 the next piece of work.
 
+Why this is needed, which patch version to use, the build trap that produces a
+green build with no `chan_sip.so` in it, and three commands to check whether
+your Asterisk really has the patch:
+[docs/blf-lamps.md](https://github.com/maxluka/cisco-home-console-max/blob/main/docs/blf-lamps.md).
+
 ## Troubleshooting
 
 - **The phone shows nothing:** check the phone can reach port 8000 (the URL

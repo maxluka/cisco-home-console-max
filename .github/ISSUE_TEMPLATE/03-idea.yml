@@ -1,0 +1,28 @@
+name: "Idea, or a phone I do not support"
+description: "Something you want it to do, or a model you would like working."
+title: "[idea] "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+    validations:
+      required: true
+
+  - type: input
+    id: hardware
+    attributes:
+      label: On what hardware
+      description: "If this is about a phone I do not support yet, say which one. I cannot test what I do not have, but I can tell you whether it is plausible, and knowing which models people actually own changes what I build next."
+      placeholder: "CP-7841"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: testing
+    attributes:
+      label: Testing
+      options:
+        - label: "I have the hardware and I am willing to test a build on it"
+          required: false
